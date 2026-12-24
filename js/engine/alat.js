@@ -47,7 +47,8 @@
     var b = Kuantitas.benda(o.id), el = U.h('div', 'alat hitung mendatar'), nilai = o.nilai || 0, api = { el: el, id: o.id, jenis: 'hitung' };
     el.style.cssText = 'left:' + o.x + 'px;top:' + o.y + 'px;width:' + (o.w || 320) + 'px;height:110px';
     el.dataset.id = 'alat-' + o.id;
-    el.innerHTML = '<div class="kiri"><div class="nama" data-cek="nama ' + o.id + '">' + Seni.ikon('titik', 22) + '<span>' + UI.esc(b.jamak || b.kata) + '</span></div><div class="kata-zona"><span data-cek="zona ' + o.id + '"></span></div></div>' +
+    var panjang = (b.jamak || b.kata).length > 8; /* umbrellas: ikon dan spasi dirapatkan supaya tidak menempel garis */
+    el.innerHTML = '<div class="kiri"><div class="nama' + (panjang ? ' panjang' : '') + '" data-cek="nama ' + o.id + '">' + Seni.ikon('titik', panjang ? 14 : 22) + '<span>' + UI.esc(b.jamak || b.kata) + '</span></div><div class="kata-zona"><span data-cek="zona ' + o.id + '"></span></div></div>' +
       '<div class="kanan"><div class="baris"></div><div class="zona"></div></div>';
     var baris = el.querySelector('.baris'), angka = U.h('div', 'angka');
     var kurang = Input.button(Seni.ikon('kurang', 30), 'kedua ikon statis', function () { ubah(-1); }, { aria: U.fmt(STR.alat.kurangiAria, { kata: b.jamak || b.kata }), id: 'kurang-' + o.id });

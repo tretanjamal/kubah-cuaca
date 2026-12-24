@@ -74,8 +74,9 @@ img { -webkit-user-drag: none; user-select: none; }
 .balon-kumu::after { content: ''; position: absolute; left: 262px; bottom: -15px; width: 22px; height: 22px; background: #F5F1EB; border-right: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); transform: rotate(45deg); }
 .balon-kumu.kosong { visibility: hidden; }
 /* arahan maksimal 2 baris (CLAUDE.md bagian 3); baris ketiga terdeteksi sebagai teks meluap */
-.teks-arahan { width: 100%; max-height: 62px; overflow: hidden; font: 700 24px/1.25 var(--font-isi); }
-.teks-arahan i { font-style: normal; padding: 0 4px; border-radius: 6px; background: var(--kuning-muda); }
+.teks-arahan { isolation: isolate; width: 100%; max-height: 62px; overflow: hidden; font: 700 24px/1.25 var(--font-isi); }
+/* sorotan di belakang teks, supaya ekor huruf baris di atasnya tidak tertutup */
+.teks-arahan i { position: relative; z-index: -1; font-style: normal; padding: 0 4px; border-radius: 6px; background: var(--kuning-muda); }
 
 /* ---------- Papan Kalimat ---------- */
 .papan { left: 240px; top: 12px; width: 740px; height: 112px; z-index: 6; }
@@ -119,6 +120,8 @@ img { -webkit-user-drag: none; user-select: none; }
 .alat.hitung.mendatar { display: flex; }
 .mendatar .kiri { width: 122px; padding: 12px 0 0 8px; background: var(--koral-muda); border-right: 3px solid var(--tinta); }
 .mendatar .kiri .nama { display: flex; align-items: center; gap: 3px; font: 700 20px/1 var(--font-isi); white-space: nowrap; overflow: hidden; }
+.mendatar .kiri .nama svg { flex: none; }
+.mendatar .kiri .nama.panjang { margin-left: -4px; gap: 1px; letter-spacing: -.5px; }
 .mendatar .kiri .kata-zona { justify-content: flex-start; margin-top: 18px; }
 .mendatar .kanan { flex: 1; }
 .alat .tuas { display: block; height: 135px; cursor: ns-resize; touch-action: none; border-radius: 12px; }
@@ -129,9 +132,9 @@ img { -webkit-user-drag: none; user-select: none; }
 /* ---------- Level 1: kapsul dan pilihan alat ---------- */
 .kartu-kapsul { position: absolute; left: 938px; top: 170px; width: 320px; height: 154px; border: 3px solid var(--tinta); border-radius: 20px; background: linear-gradient(#FFFFFF, #F3F8FB); box-shadow: var(--sorot), 0 5px 0 rgba(30, 58, 76, .2); }
 .kartu-kapsul .toples { position: absolute; left: 6px; top: 6px; }
-.kartu-kapsul .nama-kapsul { position: absolute; left: 128px; top: 16px; width: 182px; display: flex; flex-direction: column; gap: 6px; }
-.kartu-kapsul .nama-kapsul b { font: 700 34px/1.2 var(--font-isi); white-space: nowrap; overflow: hidden; }
-.kartu-kapsul .nama-kapsul span { font: 400 20px/1.1 var(--font-isi); color: var(--tinta-terang); white-space: nowrap; overflow: hidden; }
+.kartu-kapsul .nama-kapsul { position: absolute; left: 128px; top: 12px; width: 182px; display: flex; flex-direction: column; gap: 0; }
+.kartu-kapsul .nama-kapsul b { font: 700 34px/1.4 var(--font-isi); white-space: nowrap; overflow: hidden; }
+.kartu-kapsul .nama-kapsul span { font: 400 20px/1.5 var(--font-isi); color: var(--tinta-terang); white-space: nowrap; overflow: hidden; }
 .kartu-kapsul.sorot { box-shadow: 0 0 0 6px rgba(255, 201, 74, .9), var(--sorot); animation: sorot 1.2s ease-in-out infinite; }
 @keyframes sorot { 0%, 100% { box-shadow: 0 0 0 4px rgba(255, 201, 74, .9); } 50% { box-shadow: 0 0 0 10px rgba(255, 201, 74, .55); } }
 .tombol.pilih-alat { width: 154px; height: 150px; border-radius: 22px; }
@@ -150,7 +153,9 @@ img { -webkit-user-drag: none; user-select: none; }
 .balon-bayu { left: 386px; top: 636px; width: 534px; height: 76px; z-index: 6; }
 .balon-bayu::before { content: ''; position: absolute; left: -14px; top: 26px; width: 18px; height: 18px; background: #FBF8F2; border-left: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); transform: rotate(45deg); }
 .teks-bayu { position: absolute; left: 18px; top: 0; width: 370px; height: 70px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 7px; font: 700 25px/1.1 var(--font-isi); overflow: hidden; }
+.teks-bayu { isolation: isolate; }
 .teks-bayu .kata { border-radius: 6px; }
+.teks-bayu .kata.aktif { position: relative; z-index: -1; }
 
 /* ---------- tangan penunjuk, partikel, toast ---------- */
 .tangan-penunjuk { position: absolute; z-index: 45; width: 90px; height: 110px; pointer-events: none; opacity: 0; transition: opacity .2s; }
@@ -289,7 +294,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .tombol.kartu-minta { width: 356px; height: 118px; z-index: 6; border-radius: 24px; white-space: normal; text-align: left; transition: background .2s, transform .08s ease-out; }
 .tombol.kartu-minta > .badan { justify-content: flex-start; gap: 10px; padding: 6px 12px 6px 10px; }
 .kartu-minta img { flex: none; width: 60px; height: 60px; border-radius: 50%; border: 3px solid var(--tinta); background: var(--mint); }
-.kartu-minta p { flex: 1; font: 700 24px/1.12 var(--font-isi); max-height: 96px; overflow: hidden; }
+.kartu-minta p { flex: 1; font: 700 24px/1.12 var(--font-isi); max-height: 96px; padding: 3px 0 5px; margin: -3px 0 -5px; overflow: hidden; }
 .kartu-minta .centang { position: absolute; left: 50px; top: 14px; display: none; }
 .kartu-minta .dengar-kecil { position: absolute; left: 50px; top: 76px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--tinta); background: var(--susu); display: flex; align-items: center; justify-content: center; }
 .tombol.kartu-minta.puas { background: linear-gradient(#EAF8EC, var(--lumut-muda)); border-color: var(--lumut-gelap); }
@@ -315,7 +320,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .isi-jurnal { width: 1100px; }
 .grid-kata { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px; }
 .grid-fenomena { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.tombol.kartu-jurnal, .tombol.kartu-fenomena { position: relative; height: 96px; border-radius: 18px; white-space: normal; }
+.tombol.kartu-jurnal, .tombol.kartu-fenomena { position: relative; height: 90px; border-radius: 18px; white-space: normal; }
 .tombol.kartu-fenomena { height: 150px; }
 .kartu-jurnal > .badan, .kartu-fenomena > .badan { justify-content: flex-start; gap: 10px; padding: 0 10px; text-align: left; }
 .kartu-jurnal.belum, .kartu-fenomena.belum { background: linear-gradient(#F4F2F8, var(--mati)); }
@@ -329,7 +334,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .teks-jurnal small { font: 400 20px/1.15 var(--font-isi); color: var(--tinta-terang); white-space: nowrap; }
 .kartu-fenomena .teks-jurnal b { white-space: normal; }
 .kartu-fenomena .teks-jurnal small { white-space: normal; }
-.kartu-fenomena .teks-jurnal small { color: var(--tinta); max-height: 70px; overflow: hidden; }
+.kartu-fenomena .teks-jurnal small { color: var(--tinta); max-height: 75px; padding-bottom: 5px; overflow: hidden; }
 .lencana-jenis { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; height: 26px; border-radius: 13px; border: 2px solid; font: 700 20px/1 var(--font-isi); font-style: normal; }
 .lencana-jenis.hitung { background: var(--koral-muda); border-color: var(--koral-gelap); }
 .lencana-jenis.takar { background: var(--biru-muda); border-color: var(--biru-gelap); }
@@ -385,7 +390,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .panel-guru .isi-panel { gap: 10px; }
 .teks-guru { gap: 6px; }
 .kanvas-jendela { position: absolute; display: block; pointer-events: none; }
-.pil-waktu { position: absolute; left: 990px; top: 90px; height: 32px; padding: 3px 14px 0; border-radius: 16px; border: 2.5px solid var(--biru-gelap); background: var(--biru-muda); font: 700 20px/1.2 var(--font-isi); z-index: 6; white-space: nowrap; transition: transform .15s; }
+.pil-waktu { position: absolute; left: 990px; top: 88px; height: 37px; padding: 0 14px; border-radius: 16px; border: 2.5px solid var(--biru-gelap); background: var(--biru-muda); font: 700 20px/1.2 var(--font-isi); z-index: 6; white-space: nowrap; transition: transform .15s; }
 .pil-waktu.habis { border-color: var(--koral-gelap); background: var(--koral-muda); }
 .pil-waktu.cepat { background: var(--lumut-muda); border-color: var(--lumut-gelap); transform: scale(1.12); }
 .tombol.kartu-level .no-level { width: 48px; height: 48px; }

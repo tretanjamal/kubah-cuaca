@@ -227,6 +227,10 @@
         var w = t.getComputedTextLength(), m = +t.getAttribute('data-maxw');
         if (w > m) hasil.push('svg "' + t.textContent + '": ' + Math.round(w) + ' > ' + m);
       });
+      var atas = document.getElementById('stage').getBoundingClientRect().top;
+      Array.prototype.forEach.call(document.querySelectorAll('#stage .pita-kepala'), function (p) {
+        if (p.offsetParent && p.getBoundingClientRect().top < atas) hasil.push('pelat judul "' + p.textContent + '" keluar dari layar');
+      });
       return hasil;
     },
     toast: function (text) {
