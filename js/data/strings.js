@@ -312,7 +312,9 @@ window.STR = {
             'Juara 1 Lomba Inovasi Guru SMP Kabupaten Sampang 2026',
             'Juara 1 Guru Inspiratif SMP Kabupaten Sampang 2026',
             'Komunitas Belajar Terbaik BLPT Kemendikdasmen 2024'
-          ]
+          ],
+          /* baris paling bawah kartu: teks saja, bukan tautan (standar studio: tanpa tautan keluar) */
+          bawah: ['Pengembang taneyan.com', 'CV: yukmain.id/tretanjamal']
         },
         { nama: 'Abdul Karim, S.Pd.SD', fotoAlt: 'Foto Abdul Karim', foto: 'pengembang2', baris: ['Guru UPTD SDN JELGUNG 1'] }
       ]

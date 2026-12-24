@@ -182,7 +182,8 @@
               var src = Seni.aset(x.ikon);
               return '<span class="baris-ikon">' + (src ? '<img src="' + src + '" alt="' + esc(x.alt) + '">' : esc(x.alt) + ': ') + esc(x.teks) + '</span>';
             }).join('') + '<span>' + esc(D.tahun) + '</span></div>' +
-            (p.daftar ? '<div class="prestasi"><b>' + esc(p.daftarJudul) + '</b>' + daftar(p.daftar) + '</div>' : '');
+            (p.daftar ? '<div class="prestasi"><b>' + esc(p.daftarJudul) + '</b>' + daftar(p.daftar) + '</div>' : '') +
+            (p.bawah ? '<div class="bawah-pengembang">' + p.bawah.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '');
           kartu.classList.toggle('tanpa-daftar', !p.daftar);
           urutan.textContent = U.fmt(D.urutan, { n: ke + 1, t: P.length });
           if (!UI.kurangi) UI.muncul(kartu, 260);

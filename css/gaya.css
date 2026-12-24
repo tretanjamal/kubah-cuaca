@@ -392,8 +392,12 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* ---------- Pengembang: beberapa profil digeser dengan panah ---------- */
 .geser-pengembang { display: flex; align-items: center; gap: 18px; }
-.geser-pengembang .kartu-pengembang { width: 860px; min-height: 434px; align-content: center; }
+.geser-pengembang .kartu-pengembang { width: 860px; min-height: 434px; align-content: center; row-gap: 10px; }
+.geser-pengembang .foto-pengembang img { width: 172px; height: 172px; margin: 0 auto; }
+.geser-pengembang .daftar-info { gap: 0; }
+.geser-pengembang .daftar-info li { margin: 0; }
 .kartu-pengembang.tanpa-daftar { grid-template-rows: auto; }
+.bawah-pengembang { grid-column: 1 / 3; display: flex; flex-wrap: wrap; gap: 2px 40px; padding-top: 8px; border-top: 2.5px solid var(--mint-gelap); font-weight: 700; }
 .tombol.ikon.panah-kiri svg { transform: scaleX(-1); }
 .urutan-pengembang { font: 700 20px/1 var(--font-isi); color: var(--tinta-terang); }
 .tujuan-info { font: 400 24px/1.4 var(--font-isi); }
